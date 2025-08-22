@@ -1,0 +1,31 @@
+
+-- DML: 数据操作语言
+-- DML: 插入数据  -- insert into ...
+-- 1. 为 tb_emp 表的 username，name，gender 字段插入值
+insert into tb_emp(username,name,gender,create_time,update_time) values ('sariel','齐司礼',1,now(),now());
+
+-- 2. 为 tb_emp 表的所有字段插入值
+insert into tb_emp(id, username, password, name, gender, image, job, entrydate, create_time, update_time)
+                values (null,'chelsea','123','tyw',2,'1.jpg',3,'2025-09-09',now(),now());
+
+insert into tb_emp values (null,'chelsea77','123','tyw',2,'1.jpg',3,'2025-09-09',now(),now());
+
+-- 3. 批量为 tb_emp 表的 username，name，gender 字段插入数据
+insert into tb_emp(username, name, gender, create_time, update_time) values
+             ('evan','陆沉',1,now(),now()),('osborn','萧逸',1,now(),now());
+
+
+-- DML: 更新数据  -- update ... set ...
+-- 1. 将 tb_emp 表的ID为1的员工姓名 name字段更新为 “张三”
+update tb_emp set name = '齐司礼', update_time = now() where id = 1;
+
+-- 2. 将 tb_emp 表的所有员工的入职日期更新为 “2025-09-09”
+update tb_emp set entrydate = '2025-09-09',update_time = now() ;
+
+
+-- DML: 删除数据  -- delete from ...
+-- 1. 删除 tb_emp 表中ID为6的员工
+delete from tb_emp where id = 6;
+
+-- 2. 删除 tb_emp 表中的所有员工
+delete from tb_emp;

@@ -1,0 +1,45 @@
+-- 查询所有数据库
+show databases ;
+
+-- 创建一个数据库
+create database db02;
+
+
+-- DDL：定义一个表结构
+-- 创建：基本语法
+
+/*
+ 约束：作用在表中的字段上的规则，限制存储在表中的数据
+ not null(非空)   unique(唯一)   primary key(主键 即唯一标识（id）)
+ default(默认值)   foreign key(外键 让两张表的数据建立连接)
+*/
+
+create table tb_user(
+    id int comment 'ID, 唯一标识',
+    usermame varchar(20)  comment '用户名',
+    name varchar(10) comment '姓名',
+    age int comment '年龄',
+    gender char(1) comment '性别'
+) comment '用户表';
+
+-- 创建约束后
+create table tb_user(
+    -- id int primary key auto_increment comment 'ID, 唯一标识',  auto-increment 自动增长
+      id int primary key auto_increment comment 'ID, 唯一标识',
+      usermame varchar(20) not null unique comment '用户名',
+      name varchar(10) not null comment '姓名',
+      age int comment '年龄',
+      gender char(1) default '男' comment '性别'
+) comment '用户表';
+
+
+-- DDL： 查看表结构
+-- 查看：当前数据库下的表
+show tables ;
+
+-- 查看：查看指定表结构
+desc tb_emp;
+
+-- 查看：数据库的建表语句
+show create table tb_emp;
+
